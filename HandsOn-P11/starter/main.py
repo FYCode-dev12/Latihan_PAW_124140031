@@ -48,5 +48,13 @@ def detail_matkul(kode: str):
 @app.get("/halo/{nama}")
 def sapa(nama: str):
     return {"pesan": f"Halo, {nama}!"}
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(data: MatkulIn):
+    for m in DATA:
+        if m["kode"] == data.kode:
+            raise HTTPException(status_code=409, detail="Kode matkul sudah ada")
+    baru = {"kode": data.kode, "nama": data.nama, "sks": data.sks}
+    DATA.append(baru)
+    return baru
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
