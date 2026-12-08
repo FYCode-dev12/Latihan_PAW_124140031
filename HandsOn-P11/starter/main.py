@@ -56,5 +56,19 @@ def tambah_matkul(data: MatkulIn):
     baru = {"kode": data.kode, "nama": data.nama, "sks": data.sks}
     DATA.append(baru)
     return baru
-# TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, data: MatkulIn):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA[i] = {"kode": data.kode, "nama": data.nama, "sks": data.sks}
+            return DATA[i]
+    raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
+
+@app.delete("/matkul/{kode}", status_code=204)
+def hapus_matkul(kode: str):
+    for i, m in enumerate(DATA):
+        if m["kode"] == kode:
+            DATA.pop(i)
+            return
+    raise HTTPException(status_code=404, detail="Matkul tidak ditemukan")
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
